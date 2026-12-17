@@ -28,7 +28,7 @@ html[data-mode=dark]{color-scheme:dark;--paper:url(data:image/webp;base64,UklGRk
 *{box-sizing:border-box;min-width:0;font-variant-numeric:lining-nums!important}
 body{margin:0;background:var(--bg) var(--paper) 0 0/400px;color:var(--ink);font:400 20px/1.42 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,textarea,select{font:inherit;color:inherit}button{touch-action:manipulation;cursor:pointer}
-:focus-visible{outline:3px solid #2f8fb0;outline-offset:2px}
+:focus-visible{outline:3px solid #2f8fb0;outline-offset:2px}html:not(.kb) :is(a,button,summary,dialog):focus-visible:not(.opts button){outline:none}html:not(.kb) .opts button:focus-visible{outline:1px solid var(--line);outline-offset:-6px}
 h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
 a{color:inherit}p{margin:0}img{max-width:100%}b,th{font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -504,6 +504,7 @@ main.addEventListener('input',e=>{const p=e.target.dataset.in;if(!p)return;const
  if(a==='notes'){const q=Q.find(x=>x.steps.some(s=>s[0]==='write'&&s[2].some(y=>y[0]===k))),i=q.steps.findIndex(s=>s[0]==='write');q.steps[i][2].every(y=>(S.d.notes[y[0]]||'').trim())?S.steps[sid(q,i)]=1:delete S.steps[sid(q,i)]}
  save();tidy()});
 const tidy=()=>{const q=Q.find(x=>x.id===view()),f=main.querySelector('[data-a=finish]');if(!q)return;main.querySelectorAll('.step').forEach((el,i)=>{const d=!!S.steps[sid(q,i)],t=q.steps[i][0],x=t==='watch'||t==='write';el.classList.toggle('ok',d);el.querySelector('header span').textContent=d?'Done':x?'Extra':'To do'});if(f){const n=need(q).filter(k=>!S.steps[k]).length;f.disabled=n>0;if(f.nextElementSibling)f.nextElementSibling.textContent=n?`${n} thing${n===1?'':'s'} left to do.`:''}};
+addEventListener('keydown',e=>{if(/^(Tab|Arrow)/.test(e.key))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
